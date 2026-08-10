@@ -3,7 +3,6 @@ package com.example.domain.usecase
 import com.example.data.repository.NotesRepository
 import com.example.model.data.Note
 import com.example.model.data.NoteDocument
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -81,4 +80,5 @@ private fun testNote(id: Long) = Note(
     updatedAt = 200 + id,
     isPinned = false,
     isArchieved = false,
+    tags = emptyList<String>(),,
 )

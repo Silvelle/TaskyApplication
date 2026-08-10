@@ -18,7 +18,7 @@ object NoteMapper {
             isPinned = entity.isPinned,
             isArchieved = entity.isArchieved,
             color = entity.color,
-            tags = entity.tags,
+            tags = entity.tags,,
         )
     }
 

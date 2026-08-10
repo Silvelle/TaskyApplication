@@ -2,11 +2,16 @@ package com.example.database.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import java.util.UUID
 
-@Entity(tableName = "notes")
-data class NoteEntity (
+@Entity(
+    tableName = "notes",
+    primaryKeys = ["ownerId", "id"]
+)
+data class NoteEntity(
     @PrimaryKey(autoGenerate = true)
-    val id: Long = 0,
+    val ownerId: String,
+    val id: String = UUID.randomUUID().toString(),
     val title: String,
     val plainText: String,
     val contentJson: String,

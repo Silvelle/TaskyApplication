@@ -4,7 +4,6 @@ import com.example.database.dao.NoteDao
 import com.example.database.entity.NoteEntity
 import com.example.model.data.Note
 import com.example.model.data.NoteDocument
-import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -134,7 +133,7 @@ private fun testNote(
     isPinned = false,
     isArchieved = false,
     color = color,
-    tags = tags,
+    tags = tags,,
 )
 
 private fun testEntity(

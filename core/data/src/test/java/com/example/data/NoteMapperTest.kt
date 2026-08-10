@@ -74,7 +74,7 @@ private fun testNote(
     isPinned = true,
     isArchieved = false,
     color = color,
-    tags = tags,
+    tags = tags,,
 )
 
 private fun testEntity(

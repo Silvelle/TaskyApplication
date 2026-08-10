@@ -134,4 +134,5 @@ private fun testNote(id: Long) = Note(
     updatedAt = 200 + id,
     isPinned = false,
     isArchieved = false,
+    tags = emptyList<String>(),,
 )
