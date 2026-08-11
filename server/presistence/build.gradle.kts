@@ -21,6 +21,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":server:auth"))
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)

@@ -37,16 +37,22 @@ rootProject.name = "TaskyApplication"
 include(":app")
 include(":core:database")
 include(":core:data")
+include(":core:model")
+include(":core:network")
 include(":core:domain")
 include(":core:navigation")
 
 include(":feature:note:api")
 include(":feature:note:impl")
-include(":core:model")
-include(":core:network")
 include(":feature:auth:impl")
 include(":feature:feature:api")
 include(":app:sync")
+include(":shared:api")
+include(":feature:auth:api")
+
+include(":server:app")
+include(":server:auth")
+include(":server:presistence")
 
 
 // checking a minimum javaversion at build time
@@ -57,9 +63,3 @@ check(JavaVersion.current().isCompatibleWith(JavaVersion.VERSION_17)) {
     https://developer.android.com/build/jdks#jdk-config-in-studio
     """.trimIndent()
 }
-include(":shared:api")
-include(":feature:auth:api")
-
-include(":server:app")
-include(":server:auth")
-include(":server:presistence")
