@@ -12,6 +12,7 @@ import io.ktor.server.routing.routing
 
 
 fun main() {
+
     embeddedServer(
         factory = Netty,
         host = "0.0.0.0",

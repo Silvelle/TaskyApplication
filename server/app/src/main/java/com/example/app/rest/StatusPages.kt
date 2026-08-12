@@ -31,6 +31,12 @@ fun Application.configureStatusPages() {
                 call.callId,
                 cause::class.qualifiedName
             )
+
+            call.respondError(
+                status = HttpStatusCode.InternalServerError,
+                code = "internal_error",
+                message = "An unexpected error occured"
+            )
         }
 
         status(HttpStatusCode.NotFound) {

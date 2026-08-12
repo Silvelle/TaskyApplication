@@ -14,7 +14,7 @@ data class RefreshTokenRequest(
 )
 
 @Serializable
-data class AuthResponceDto(
+data class AuthResponseDto(
     val accessToken: String,
     val refreshToken: String,
     val tokenType: String = "Bearer",
