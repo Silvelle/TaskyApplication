@@ -21,6 +21,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":shared:api"))
+
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
     implementation(libs.material)
@@ -28,10 +30,12 @@ dependencies {
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
 
-
+    implementation(libs.ktor.server.status.pages)
     implementation(libs.ktor.server.core)
     implementation(libs.ktor.server.netty)
     implementation(libs.ktor.server.content.negotiation)
     implementation(libs.ktor.serialization.kotlinx.json)
     implementation(libs.ktor.server.test.host)
+    implementation(libs.ktor.server.call.id)
+    implementation(libs.ktor.client.logging)
 }

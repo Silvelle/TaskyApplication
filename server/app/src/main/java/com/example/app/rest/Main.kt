@@ -19,15 +19,3 @@ fun main() {
         module = Application::module,
     ).start(wait = true)
 }
-
-fun Application.module() {
-    install(ContentNegotiation) {
-        json()
-    }
-
-    routing {
-        get("/health") {
-            call.respondText("OK")
-        }
-    }
-}
