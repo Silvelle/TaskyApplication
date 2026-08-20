@@ -1,21 +1,21 @@
 package com.example.app.rest
 
-import android.app.Application
 import io.ktor.http.HttpStatusCode
 import io.ktor.server.response.respond
 import io.ktor.server.routing.Route
-import kotlinx.serialization.Serializable
 import io.ktor.server.routing.get
+import kotlinx.serialization.Serializable
+
 @Serializable
-internal data class HealthRespone(
-    val status: String
+internal data class HealthResponse(
+    val status: String,
 )
 
 fun Route.healthRoutes() {
     get("/health") {
-      call.respond(
-          status = HttpStatusCode.OK,
-          message = HealthRespone(status = "ok")
-      )
+        call.respond(
+            status = HttpStatusCode.OK,
+            message = HealthResponse(status = "ok"),
+        )
     }
 }

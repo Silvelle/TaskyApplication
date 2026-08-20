@@ -55,5 +55,17 @@ gradlePlugin {
             implementationClass =
                 "com.example.tasky.buildlogic.HiltConventionPlugin"
         }
+
+        register("kotlinJvmLibrary") {
+            id = "tasky.kotlin.jvm.library"
+            implementationClass =
+                "com.example.tasky.buildlogic.KotlinJvmLibraryConventionPlugin"
+        }
+
+        register("kotlinJvmApplication") {
+            id = "tasky.kotlin.jvm.application"
+            implementationClass =
+                "com.example.tasky.buildlogic.KotlinJvmApplicationConventionPlugin"
+        }
     }
 }

@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: tasky
+      POSTGRES_USER: tasky
+      POSTGRES_PASSWORD: tasky_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - tasky_postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tasky -d tasky"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  tasky_postgres_data:

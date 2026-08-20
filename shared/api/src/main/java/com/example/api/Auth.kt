@@ -1,16 +1,22 @@
 package com.example.api
 
 import kotlinx.serialization.Serializable
-import java.io.Serial
+
+@Serializable
+data class GoogleChallengeResponse(
+    val challengeId: String,
+    val nonce: String,
+)
 
 @Serializable
 data class GoogleLoginRequest(
-    val idToken: String
+    val challengeId: String,
+    val idToken: String,
 )
 
 @Serializable
 data class RefreshTokenRequest(
-    val refreshToken: String
+    val refreshToken: String,
 )
 
 @Serializable
@@ -19,7 +25,7 @@ data class AuthResponseDto(
     val refreshToken: String,
     val tokenType: String = "Bearer",
     val expiresInSeconds: Long,
-    val user: UserDto
+    val user: UserDto,
 )
 
 @Serializable
@@ -27,5 +33,5 @@ data class UserDto(
     val id: String,
     val displayName: String?,
     val email: String?,
-    val avatarUrl: String?
+    val avatarUrl: String?,
 )

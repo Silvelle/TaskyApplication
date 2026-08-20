@@ -11,12 +11,15 @@ class ServerSettings(
     companion object {
         fun load(config: ApplicationConfig): ServerSettings {
             val authConfig = config.config("tasky.auth")
+
             val jwtSecret = authConfig.requiredString("jwtSecret")
+
             if (jwtSecret.length < 32) {
                 throw ApplicationConfigurationException(
-                    "tasky.auth.jwtSecret must conatain at least 32 characters",
+                    "tasky.auth.jwtSecret must contain at least 32 characters",
                 )
             }
+
             return ServerSettings(
                 auth = AuthSettings(
                     googleClientId = authConfig.requiredString("googleClientId"),
@@ -24,8 +27,8 @@ class ServerSettings(
                     jwtAudience = authConfig.requiredString("jwtAudience"),
                     jwtSecret = jwtSecret,
                     accessTokenTtlSeconds =
-                        authConfig.requiredPositiveLong("accessTokenTtlSeconds")
-                )
+                        authConfig.requiredPositiveLong("accessTokenTtlSeconds"),
+                ),
             )
         }
     }
@@ -45,7 +48,7 @@ private fun ApplicationConfig.requiredString(path: String): String =
         ?.trim()
         ?.takeIf(String::isNotEmpty)
         ?: throw ApplicationConfigurationException(
-            "Missing required configuration: $path"
+            "Missing required configuration: $path",
         )
 
 private fun ApplicationConfig.requiredPositiveLong(path: String): Long {
@@ -53,7 +56,7 @@ private fun ApplicationConfig.requiredPositiveLong(path: String): Long {
     val value = rawValue.toLongOrNull()
     if (value == null || value <= 0) {
         throw ApplicationConfigurationException(
-            "Configuration $path must be positive integer"
+            "Configuration $path must be a positive integer",
         )
     }
     return value

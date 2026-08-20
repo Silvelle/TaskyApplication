@@ -1,42 +1,25 @@
 plugins {
-    alias(libs.plugins.android.library)
+    alias(libs.plugins.tasky.kotlin.jvm.application)
     alias(libs.plugins.jetbrains.kotlin.serialization)
 }
 
-android {
-    namespace = "com.example.app"
-    compileSdk {
-        version = release(37)
-    }
-
-    defaultConfig {
-        minSdk = 28
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-
+application {
+    mainClass.set("io.ktor.server.netty.EngineMain")
 }
 
 dependencies {
     implementation(project(":shared:api"))
-
-    implementation(libs.androidx.appcompat)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.material)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
+    implementation(project(":server:auth"))
 
     implementation(libs.ktor.server.status.pages)
     implementation(libs.ktor.server.core)
     implementation(libs.ktor.server.netty)
     implementation(libs.ktor.server.content.negotiation)
     implementation(libs.ktor.serialization.kotlinx.json)
-    implementation(libs.ktor.server.test.host)
     implementation(libs.ktor.server.call.id)
-    implementation(libs.ktor.client.logging)
+    implementation(libs.ktor.server.call.logging)
+    implementation(libs.logback.classic)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.ktor.server.test.host)
 }
