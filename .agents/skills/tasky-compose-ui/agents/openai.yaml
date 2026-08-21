@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tasky Compose UI"
+  short_description: "Build Compose UI that matches Tasky conventions"
+  default_prompt: "Use $tasky-compose-ui to implement a Tasky Compose screen from the repository's current patterns."

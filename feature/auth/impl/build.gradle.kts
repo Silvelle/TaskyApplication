@@ -8,6 +8,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":designsystem"))
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.material3)

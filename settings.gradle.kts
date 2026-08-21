@@ -41,6 +41,7 @@ include(":core:model")
 include(":core:network")
 include(":core:domain")
 include(":core:navigation")
+include(":designsystem")
 
 include(":feature:note:api")
 include(":feature:note:impl")
